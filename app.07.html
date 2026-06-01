@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Recibo Profissional - Sistema Avançado</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    background: #e9ecef;
+    padding: 30px 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Área da Logo / Cabeçalho da Empresa */
+.empresa-header {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid #dee2e6;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.logo-area {
+    flex-shrink: 0;
+    position: relative;
+}
+
+.logo-preview {
+    width: 120px;
+    height: 120px;
+    border: 2px dashed #dee2e6;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #f8f9fa;
+    overflow: hidden;
+    position: relative;
+}
+
+.logo-preview:hover {
+    border-color: #0d6efd;
+    background: #f8f9fa;
+}
+
+.logo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.logo-preview .placeholder {
+    text-align: center;
+    color: #adb5bd;
+    font-size: 12px;
+    padding: 20px;
+}
+
+.logo-preview .placeholder span {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.logo-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.logo-actions button {
+    padding: 4px 8px;
+    font-size: 11px;
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.logo-actions button:hover {
+    background: #e9ecef;
+}
+
+.btn-remove-logo {
+    color: #dc3545;
+}
+
+.empresa-info {
+    flex: 1;
+}
+
+.empresa-info input {
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.empresa-info input:last-child {
+    margin-bottom: 0;
+}
+
+/* Layout de duas colunas para desktop */
+.layout {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Formulário Profissional */
+.formulario {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid #dee2e6;
+    position: sticky;
+    top: 20px;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: #212529;
+    font-weight: 600;
+    border-left: 4px solid #0d6efd;
+    padding-left: 12px;
+}
+
+.campo {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 12px;
+    color: #495057;
+}
+
+label .obrigatorio {
+    color: #dc3545;
+    margin-left: 2px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 13px;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.botoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.btn-salvar {
+    background: #0d6efd;
+    color: white;
+}
+
+.btn-limpar {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-pdf {
+    background: #198754;
+    color: white;
+}
+
+.btn-historico {
+    background: #6f42c1;
+    color: white;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Área de histórico */
+.historico {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #dee2e6;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.historico-header {
+    background: #f8f9fa;
+    padding: 12px 16px;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.historico-header h3 {
+    font-size: 14px;
+    margin: 0;
+    color: #212529;
+}
+
+.btn-limpar-historico {
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 4px 8px;
+}
+
+.lista-recibos {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 8px;
+}
+
+.item-recibo {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.item-recibo:hover {
+    background: #e9ecef;
+    transform: translateX(2px);
+}
+
+.item-recibo .info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.item-recibo .numero {
+    font-weight: 600;
+    font-size: 12px;
+    color: #0d6efd;
+}
+
+.item-recibo .valor {
+    font-weight: 700;
+    font-size: 12px;
+    color: #198754;
+}
+
+.item-recibo .cliente {
+    font-size: 11px;
+    color: #6c757d;
+}
+
+.item-recibo .data {
+    font-size: 10px;
+    color: #adb5bd;
+}
+
+/* Área dos recibos atuais */
+.recibos-area {
+    background: transparent;
+    padding: 0;
+}
+
+/* Layout do recibo */
+.recibo {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    border: 1px solid #dee2e6;
+}
+
+/* Cabeçalho do recibo com logo */
+.recibo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.recibo-logo {
+    max-width: 100px;
+    max-height: 70px;
+}
+
+.recibo-logo img {
+    max-width: 100%;
+    max-height: 70px;
+    object-fit: contain;
+}
+
+.recibo-logo-placeholder {
+    width: 80px;
+    height: 60px;
+    background: #f8f9fa;
+    border: 1px dashed #dee2e6;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #adb5bd;
+}
+
+.recibo-titulo {
+    text-align: center;
+    flex: 1;
+}
+
+.recibo-titulo h2 {
+    font-size: 16px;
+    color: #212529;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.recibo-titulo p {
+    font-size: 10px;
+    color: #6c757d;
+}
+
+.recibo-slogan {
+    font-size: 10px;
+    color: #0d6efd;
+    margin-top: 4px;
+    font-style: italic;
+}
+
+.linha-corte {
+    text-align: center;
+    margin: 8px 0 20px 0;
+    position: relative;
+}
+
+.linha-corte::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #adb5bd;
+    z-index: 1;
+}
+
+.linha-corte span {
+    background: white;
+    padding: 4px 12px;
+    position: relative;
+    z-index: 2;
+    font-size: 9px;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.info-topo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid #0d6efd;
+}
+
+.numero {
+    font-weight: 600;
+    font-size: 12px;
+    color: #495057;
+}
+
+.valor {
+    font-weight: 700;
+    font-size: 16px;
+    color: #198754;
+}
+
+.grid-info {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.grid-info .label {
+    font-weight: 600;
+    font-size: 11px;
+    color: #495057;
+}
+
+.grid-info .valor-info {
+    font-size: 12px;
+    border-bottom: 1px dotted #dee2e6;
+    padding: 3px 0;
+    word-wrap: break-word;
+    color: #212529;
+}
+
+.linha-extenso {
+    margin: 14px 0;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    border-left: 3px solid #0d6efd;
+}
+
+.linha-extenso .label {
+    font-weight: 600;
+    font-size: 10px;
+    color: #0d6efd;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.linha-extenso .valor-info {
+    font-size: 11px;
+    color: #495057;
+}
+
+.forma-pagamento {
+    margin: 12px 0;
+    padding: 6px 10px;
+    background: #e9ecef;
+    border-radius: 6px;
+    font-size: 11px;
+    display: inline-block;
+    width: auto;
+}
+
+.assinatura {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.assinatura p {
+    border-top: 1px solid #adb5bd;
+    display: inline-block;
+    padding-top: 6px;
+    min-width: 160px;
+    font-size: 9px;
+    color: #6c757d;
+}
+
+.emitente {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 10px;
+    color: #6c757d;
+    background: #f8f9fa;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.emitente strong {
+    color: #212529;
+    font-size: 11px;
+}
+
+.footer {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 8px;
+    color: #adb5bd;
+}
+
+/* Notificações */
+.notificacao {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.notificacao.erro {
+    background: #dc3545;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Impressão */
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .empresa-header, .formulario, .botoes, .historico, .notificacao, .logo-actions {
+        display: none;
+    }
+    
+    .layout {
+        display: block;
+    }
+    
+    .recibos-area {
+        padding: 0;
+        margin: 0;
+    }
+    
+    .recibo {
+        border-radius: 0;
+        padding: 16px;
+        margin-bottom: 0;
+        box-shadow: none;
+        border: 1px solid #dee2e6;
+        page-break-inside: avoid;
+    }
+    
+    .linha-corte {
+        margin: 0 0 12px 0;
+    }
+    
+    .recibo-logo-placeholder {
+        display: none;
+    }
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .formulario {
+        position: static;
+    }
+    
+    .empresa-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .logo-area {
+        margin: 0 auto;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- Área da Logo / Cabeçalho da Empresa -->
+    <div class="empresa-header">
+        <div class="logo-area">
+            <div class="logo-preview" id="logoPreview" onclick="document.getElementById('logoUpload').click()">
+                <div id="logoPlaceholder" class="placeholder">
+                    <span>🏢</span>
+                    <small>Clique para adicionar logo</small>
+                </div>
+                <img id="logoImage" style="display: none;" alt="Logo da empresa">
+            </div>
+            <input type="file" id="logoUpload" accept="image/png, image/jpeg, image/jpg" style="display: none;">
+            <div class="logo-actions">
+                <button onclick="removerLogo()" class="btn-remove-logo">Remover Logo</button>
+            </div>
+        </div>
+        <div class="empresa-info">
+            <input type="text" id="empresaNome" placeholder="Nome da empresa / Profissional" class="campo-empresa">
+            <input type="text" id="empresaSlogan" placeholder="Slogan ou informação adicional (opcional)">
+        </div>
+    </div>
+    
+    <div class="layout">
+        <!-- Formulário -->
+        <div class="formulario">
+            <h1>Recibo Profissional</h1>
+            
+            <div class="campo">
+                <label>Número do Recibo <span class="obrigatorio">*</span></label>
+                <input type="number" id="numero" value="1">
+            </div>
+            
+            <div class="campo">
+                <label>Data <span class="obrigatorio">*</span></label>
+                <input type="date" id="data">
+            </div>
+            
+            <div class="campo">
+                <label>Valor (R$) <span class="obrigatorio">*</span></label>
+                <input type="text" id="valor" placeholder="0,00">
+            </div>
+            
+            <div class="campo">
+                <label>Forma de Pagamento</label>
+                <select id="formaPagamento">
+                    <option value="">Selecione...</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Cartão de Débito">Cartão de Débito</option>
+                    <option value="Transferência Bancária">Transferência Bancária</option>
+                    <option value="Cheque">Cheque</option>
+                </select>
+            </div>
+            
+            <div class="campo">
+                <label>Recebi de (quem pagou) <span class="obrigatorio">*</span></label>
+                <input type="text" id="recebidoDe" placeholder="Nome da pessoa ou empresa">
+            </div>
+            
+            <div class="campo">
+                <label>Referente a <span class="obrigatorio">*</span></label>
+                <textarea id="referente" placeholder="Descrição detalhada do serviço/produto"></textarea>
+            </div>
+            
+            <div class="campo">
+                <label>Observações</label>
+                <textarea id="observacoes" placeholder="Informações adicionais (opcional)"></textarea>
+            </div>
+            
+            <div class="campo">
+                <label>Seu nome (emitente) <span class="obrigatorio">*</span></label>
+                <input type="text" id="nome" placeholder="Seu nome completo">
+            </div>
+            
+            <div class="campo">
+                <label>Seu CPF / CNPJ <span class="obrigatorio">*</span></label>
+                <input type="text" id="cpf" placeholder="000.000.000-00" maxlength="18">
+            </div>
+            
+            <div class="botoes">
+                <button class="btn-salvar" onclick="salvarRecibo()">Salvar Recibo</button>
+                <button class="btn-pdf" onclick="gerarPDF()">Imprimir</button>
+            </div>
+            <div class="botoes" style="margin-top: 8px;">
+                <button class="btn-limpar" onclick="limparFormulario()">Limpar Formulário</button>
+                <button class="btn-historico" onclick="toggleHistorico()">Histórico</button>
+            </div>
+        </div>
+        
+        <!-- Lado direito -->
+        <div>
+            <!-- Área de histórico -->
+            <div class="historico" id="historicoPanel" style="display: none;">
+                <div class="historico-header">
+                    <h3>📋 Histórico de Recibos</h3>
+                    <button class="btn-limpar-historico" onclick="limparHistorico()">Limpar Histórico</button>
+                </div>
+                <div class="lista-recibos" id="listaRecibos"></div>
+            </div>
+            
+            <!-- Área dos recibos atuais -->
+            <div class="recibos-area" id="recibosArea"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+// ==================== VARIÁVEIS GLOBAIS ====================
+let recibosEmitidos = [];
+let logoDataURL = null;
+
+// ==================== LOGO DA EMPRESA ====================
+document.getElementById('logoUpload').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file && (file.type === 'image/png' || file.type === 'image/jpeg' || file.type === 'image/jpg')) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            logoDataURL = event.target.result;
+            document.getElementById('logoImage').src = logoDataURL;
+            document.getElementById('logoImage').style.display = 'block';
+            document.getElementById('logoPlaceholder').style.display = 'none';
+            localStorage.setItem('empresaLogo', logoDataURL);
+            montarRecibos();
+            mostrarNotificacao('Logo adicionada com sucesso!');
+        };
+        reader.readAsDataURL(file);
+    } else {
+        mostrarNotificacao('Por favor, selecione uma imagem PNG ou JPG', 'erro');
+    }
+});
+
+function removerLogo() {
+    logoDataURL = null;
+    document.getElementById('logoImage').style.display = 'none';
+    document.getElementById('logoPlaceholder').style.display = 'flex';
+    localStorage.removeItem('empresaLogo');
+    montarRecibos();
+    mostrarNotificacao('Logo removida');
+}
+
+function carregarLogo() {
+    const logoSalva = localStorage.getItem('empresaLogo');
+    if (logoSalva) {
+        logoDataURL = logoSalva;
+        document.getElementById('logoImage').src = logoDataURL;
+        document.getElementById('logoImage').style.display = 'block';
+        document.getElementById('logoPlaceholder').style.display = 'none';
+    }
+}
+
+// ==================== VALIDAÇÕES ====================
+function validarCPF(cpf) {
+    cpf = cpf.replace(/[^\d]/g, '');
+    if (cpf.length !== 11) return false;
+    if (/^(\d)\1{10}$/.test(cpf)) return false;
+    
+    let soma = 0;
+    for (let i = 0; i < 9; i++) {
+        soma += parseInt(cpf.charAt(i)) * (10 - i);
+    }
+    let resto = 11 - (soma % 11);
+    let digito1 = resto === 10 || resto === 11 ? 0 : resto;
+    if (digito1 !== parseInt(cpf.charAt(9))) return false;
+    
+    soma = 0;
+    for (let i = 0; i < 10; i++) {
+        soma += parseInt(cpf.charAt(i)) * (11 - i);
+    }
+    resto = 11 - (soma % 11);
+    let digito2 = resto === 10 || resto === 11 ? 0 : resto;
+    return digito2 === parseInt(cpf.charAt(10));
+}
+
+function validarCamposObrigatorios() {
+    const campos = ['recebidoDe', 'referente', 'nome', 'cpf'];
+    for (let campo of campos) {
+        const valor = document.getElementById(campo).value.trim();
+        if (!valor) {
+            mostrarNotificacao(`Preencha o campo obrigatório`, 'erro');
+            return false;
+        }
+    }
+    
+    const valorInput = document.getElementById('valor').value;
+    const valorNum = limparValor(valorInput);
+    if (valorNum === 0) {
+        mostrarNotificacao('Informe um valor válido maior que zero', 'erro');
+        return false;
+    }
+    
+    const cpf = document.getElementById('cpf').value;
+    if (cpf && !validarCPF(cpf) && cpf.replace(/\D/g, '').length === 11) {
+        mostrarNotificacao('CPF inválido! Verifique o número digitado.', 'erro');
+        return false;
+    }
+    
+    return true;
+}
+
+// ==================== MÁSCARAS E FORMATAÇÃO ====================
+function aplicarMascaraCPF_CNPJ(valor) {
+    valor = valor.replace(/\D/g, '');
+    if (valor.length <= 11) {
+        if (valor.length <= 3) return valor;
+        if (valor.length <= 6) return valor.replace(/(\d{3})(\d)/, '$1.$2');
+        if (valor.length <= 9) return valor.replace(/(\d{3})(\d{3})(\d)/, '$1.$2.$3');
+        return valor.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
+    } else {
+        if (valor.length <= 2) return valor;
+        if (valor.length <= 5) return valor.replace(/(\d{2})(\d)/, '$1.$2');
+        if (valor.length <= 8) return valor.replace(/(\d{2})(\d{3})(\d)/, '$1.$2.$3');
+        if (valor.length <= 12) return valor.replace(/(\d{2})(\d{3})(\d{3})(\d)/, '$1.$2.$3/$4');
+        return valor.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{1,2})/, '$1.$2.$3/$4-$5');
+    }
+}
+
+function limparValor(valor) {
+    if (!valor) return 0;
+    let v = valor.toString().replace(/[^\d,]/g, '');
+    v = v.replace(',', '.');
+    v = v.replace(/\./g, '');
+    let num = parseFloat(v);
+    return isNaN(num) ? 0 : num;
+}
+
+function formatarValor(valor) {
+    let num = limparValor(valor);
+    return num.toFixed(2).replace('.', ',');
+}
+
+// ==================== VALOR POR EXTENSO ====================
+function valorExtenso(valor) {
+    let num = limparValor(valor);
+    let reais = Math.floor(num);
+    let centavos = Math.round((num - reais) * 100);
+    
+    const numeros = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove'];
+    const dezenas = ['', '', 'vinte', 'trinta', 'quarenta', 'cinquenta', 'sessenta', 'setenta', 'oitenta', 'noventa'];
+    const centenas = ['', 'cem', 'duzentos', 'trezentos', 'quatrocentos', 'quinhentos', 'seiscentos', 'setecentos', 'oitocentos', 'novecentos'];
+    
+    function escreverNumero(n) {
+        if (n === 0) return '';
+        if (n === 100) return 'cem';
+        let cent = Math.floor(n / 100);
+        let resto = n % 100;
+        let texto = '';
+        if (cent > 0) {
+            texto += centenas[cent];
+            if (resto > 0) texto += ' e ';
+        }
+        if (resto >= 10 && resto <= 19) {
+            const especiais = ['dez', 'onze', 'doze', 'treze', 'quatorze', 'quinze', 'dezesseis', 'dezessete', 'dezoito', 'dezenove'];
+            texto += especiais[resto - 10];
+        } else {
+            let dez = Math.floor(resto / 10);
+            let uni = resto % 10;
+            if (dez > 0) {
+                texto += dezenas[dez];
+                if (uni > 0) texto += ' e ' + numeros[uni];
+            } else if (uni > 0) {
+                texto += numeros[uni];
+            }
+        }
+        return texto;
+    }
+    
+    let textoReais = '';
+    if (reais === 0) {
+        textoReais = 'zero reais';
+    } else {
+        let milhares = Math.floor(reais / 1000);
+        let restoMilhar = reais % 1000;
+        if (milhares > 0) {
+            if (milhares === 1) textoReais += 'um mil';
+            else textoReais += escreverNumero(milhares) + ' mil';
+            if (restoMilhar > 0) textoReais += ' e ';
+        }
+        if (restoMilhar > 0 || milhares === 0) {
+            textoReais += escreverNumero(restoMilhar);
+        }
+        textoReais += reais === 1 ? ' real' : ' reais';
+    }
+    
+    if (centavos > 0) {
+        textoReais += ' e ' + escreverNumero(centavos) + (centavos === 1 ? ' centavo' : ' centavos');
+    }
+    return textoReais.charAt(0).toUpperCase() + textoReais.slice(1);
+}
+
+// ==================== NOTIFICAÇÕES ====================
+function mostrarNotificacao(mensagem, tipo = 'sucesso') {
+    const notificacao = document.createElement('div');
+    notificacao.className = `notificacao ${tipo === 'erro' ? 'erro' : ''}`;
+    notificacao.innerText = mensagem;
+    document.body.appendChild(notificacao);
+    setTimeout(() => {
+        notificacao.remove();
+    }, 3000);
+}
+
+// ==================== GERENCIAMENTO DE RECIBOS ====================
+function salvarRecibo() {
+    if (!validarCamposObrigatorios()) return;
+    
+    const empresaNome = document.getElementById('empresaNome').value;
+    const empresaSlogan = document.getElementById('empresaSlogan').value;
+    
+    const recibo = {
+        id: Date.now(),
+        numero: document.getElementById('numero').value,
+        data: document.getElementById('data').value,
+        valor: document.getElementById('valor').value,
+        formaPagamento: document.getElementById('formaPagamento').value,
+        recebidoDe: document.getElementById('recebidoDe').value,
+        referente: document.getElementById('referente').value,
+        observacoes: document.getElementById('observacoes').value,
+        nome: document.getElementById('nome').value,
+        cpf: document.getElementById('cpf').value,
+        empresaNome: empresaNome,
+        empresaSlogan: empresaSlogan,
+        dataEmissao: new Date().toISOString()
+    };
+    
+    recibosEmitidos.unshift(recibo);
+    localStorage.setItem('recibosEmitidos', JSON.stringify(recibosEmitidos));
+    
+    // Salvar dados da empresa
+    localStorage.setItem('empresaNome', empresaNome);
+    localStorage.setItem('empresaSlogan', empresaSlogan);
+    
+    // Salvar também como dados atuais
+    const dadosAtuais = {
+        numero: recibo.numero,
+        data: recibo.data,
+        valor: recibo.valor,
+        recebidoDe: recibo.recebidoDe,
+        referente: recibo.referente,
+        nome: recibo.nome,
+        cpf: recibo.cpf
+    };
+    localStorage.setItem('reciboDados', JSON.stringify(dadosAtuais));
+    
+    montarRecibos();
+    atualizarListaHistorico();
+    
+    const proximoNumero = parseInt(recibo.numero) + 1;
+    document.getElementById('numero').value = proximoNumero;
+    
+    mostrarNotificacao('Recibo salvo com sucesso!');
+}
+
+function carregarReciboParaEdicao(recibo) {
+    document.getElementById('numero').value = recibo.numero;
+    document.getElementById('data').value = recibo.data;
+    document.getElementById('valor').value = recibo.valor;
+    document.getElementById('formaPagamento').value = recibo.formaPagamento || '';
+    document.getElementById('recebidoDe').value = recibo.recebidoDe;
+    document.getElementById('referente').value = recibo.referente;
+    document.getElementById('observacoes').value = recibo.observacoes || '';
+    document.getElementById('nome').value = recibo.nome;
+    document.getElementById('cpf').value = recibo.cpf;
+    
+    montarRecibos();
+    mostrarNotificacao('Recibo carregado');
+    
+    if (window.innerWidth <= 900) {
+        toggleHistorico();
+    }
+}
+
+function limparHistorico() {
+    if (confirm('Tem certeza que deseja limpar todo o histórico de recibos? Esta ação não pode ser desfeita.')) {
+        recibosEmitidos = [];
+        localStorage.removeItem('recibosEmitidos');
+        atualizarListaHistorico();
+        mostrarNotificacao('Histórico limpo com sucesso!');
+    }
+}
+
+function atualizarListaHistorico() {
+    const lista = document.getElementById('listaRecibos');
+    if (!lista) return;
+    
+    if (recibosEmitidos.length === 0) {
+        lista.innerHTML = '<div style="text-align: center; padding: 20px; color: #6c757d;">Nenhum recibo emitido ainda</div>';
+        return;
+    }
+    
+    lista.innerHTML = recibosEmitidos.map(recibo => `
+        <div class="item-recibo" onclick="carregarReciboParaEdicao(${JSON.stringify(recibo).replace(/"/g, '&quot;')})">
+            <div class="info">
+                <span class="numero">Nº ${recibo.numero}</span>
+                <span class="valor">R$ ${formatarValor(recibo.valor)}</span>
+            </div>
+            <div class="cliente">${recibo.recebidoDe.substring(0, 50)}</div>
+            <div class="data">${new Date(recibo.data).toLocaleDateString('pt-BR')}</div>
+        </div>
+    `).join('');
+}
+
+// ==================== MONTAR RECIBOS ====================
+function montarRecibos() {
+    const numero = document.getElementById('numero').value || '1';
+    const dataRaw = document.getElementById('data').value;
+    const valorRaw = document.getElementById('valor').value || '0';
+    const formaPagamento = document.getElementById('formaPagamento').value;
+    const observacoes = document.getElementById('observacoes').value;
+    const empresaNome = document.getElementById('empresaNome').value;
+    const empresaSlogan = document.getElementById('empresaSlogan').value;
+    
+    let data = '';
+    try {
+        if (dataRaw) {
+            const dataObj = new Date(dataRaw + 'T00:00:00');
+            if (!isNaN(dataObj.getTime())) {
+                data = dataObj.toLocaleDateString('pt-BR');
+            }
+        }
+        if (!data) data = new Date().toLocaleDateString('pt-BR');
+    } catch(e) {
+        data = new Date().toLocaleDateString('pt-BR');
+    }
+    
+    const valorFormatado = formatarValor(valorRaw);
+    const valorExt = valorExtenso(valorRaw);
+    const recebidoDe = document.getElementById('recebidoDe').value || '____________________';
+    const referente = document.getElementById('referente').value || '____________________';
+    const nome = document.getElementById('nome').value || '____________________';
+    const cpf = document.getElementById('cpf').value || '____________________';
+    const dataHoje = new Date().toLocaleDateString('pt-BR');
+    
+    // Logo HTML
+    const logoSrc = logoDataURL;
+    const logoHtml = logoSrc ? 
+        `<div class="recibo-logo"><img src="${logoSrc}" alt="Logo"></div>` : 
+        `<div class="recibo-logo-placeholder"></div>`;
+    
+    const sloganHtml = empresaSlogan ? `<div class="recibo-slogan">${empresaSlogan}</div>` : '';
+    const empresaNomeHtml = empresaNome ? `<div style="font-size: 11px; font-weight: 500; color: #0d6efd;">${empresaNome}</div>` : '';
+    
+    const formaPagamentoHtml = formaPagamento ? `<div class="forma-pagamento">Pagamento: ${formaPagamento}</div>` : '';
+    const observacoesHtml = observacoes ? `<div class="linha-extenso" style="margin-top: 8px;"><div class="label">Observações</div><div class="valor-info">${observacoes}</div></div>` : '';
+    
+    const reciboHtml = `
+        <div class="recibo">
+            <div class="recibo-header">
+                ${logoHtml}
+                <div class="recibo-titulo">
+                    <h2>RECIBO PROFISSIONAL</h2>
+                    ${empresaNomeHtml}
+                    ${sloganHtml}
+                </div>
+                <div style="width: 80px;"></div>
+            </div>
+            
+            <div class="info-topo">
+                <span class="numero">Nº ${numero}</span>
+                <span class="valor">R$ ${valorFormatado}</span>
+            </div>
+            
+            <div class="grid-info">
+                <div class="label">Data:</div>
+                <div class="valor-info">${data}</div>
+                <div class="label">Recebi de:</div>
+                <div class="valor-info">${recebidoDe}</div>
+                <div class="label">Referente:</div>
+                <div class="valor-info">${referente}</div>
+            </div>
+            ${formaPagamentoHtml}
+            <div class="linha-extenso">
+                <div class="label">Valor por extenso</div>
+                <div class="valor-info">${valorExt}</div>
+            </div>
+            ${observacoesHtml}
+            <div class="assinatura">
+                <p>Assinatura do Recebedor</p>
+            </div>
+            <div class="emitente">
+                <strong>${nome}</strong><br>
+                ${cpf}
+            </div>
+            <div class="footer">
+                Emitido em ${dataHoje}
+            </div>
+        </div>
+    `;
+    
+    const html = `
+        ${reciboHtml}
+        <div class="linha-corte">
+            <span>CORTE AQUI</span>
+        </div>
+        ${reciboHtml.replace('1ª Via - Cliente', '2ª Via - Emitente')}
+    `;
+    
+    document.getElementById('recibosArea').innerHTML = html;
+}
+
+// ==================== UTILITÁRIOS ====================
+function limparFormulario() {
+    if (confirm('Tem certeza que deseja limpar o formulário? Os dados não salvos serão perdidos.')) {
+        document.getElementById('numero').value = '1';
+        document.getElementById('data').value = '';
+        document.getElementById('valor').value = '';
+        document.getElementById('formaPagamento').value = '';
+        document.getElementById('recebidoDe').value = '';
+        document.getElementById('referente').value = '';
+        document.getElementById('observacoes').value = '';
+        document.getElementById('nome').value = '';
+        document.getElementById('cpf').value = '';
+        
+        const hoje = new Date();
+        const ano = hoje.getFullYear();
+        const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+        const dia = String(hoje.getDate()).padStart(2, '0');
+        document.getElementById('data').value = `${ano}-${mes}-${dia}`;
+        
+        montarRecibos();
+        mostrarNotificacao('Formulário limpo');
+    }
+}
+
+function gerarPDF() {
+    const numeroAtual = parseInt(document.getElementById('numero').value) || 1;
+    window.print();
+    
+    setTimeout(() => {
+        document.getElementById('numero').value = numeroAtual + 1;
+        montarRecibos();
+    }, 500);
+}
+
+function toggleHistorico() {
+    const panel = document.getElementById('historicoPanel');
+    if (panel.style.display === 'none') {
+        panel.style.display = 'block';
+        atualizarListaHistorico();
+    } else {
+        panel.style.display = 'none';
+    }
+}
+
+function carregarDadosEmpresa() {
+    const empresaNome = localStorage.getItem('empresaNome');
+    const empresaSlogan = localStorage.getItem('empresaSlogan');
+    if (empresaNome) document.getElementById('empresaNome').value = empresaNome;
+    if (empresaSlogan) document.getElementById('empresaSlogan').value = empresaSlogan;
+}
+
+function carregarDados() {
+    carregarLogo();
+    carregarDadosEmpresa();
+    
+    const historicoSalvo = localStorage.getItem('recibosEmitidos');
+    if (historicoSalvo) {
+        recibosEmitidos = JSON.parse(historicoSalvo);
+        atualizarListaHistorico();
+    }
+    
+    const salvos = localStorage.getItem('reciboDados');
+    if (salvos) {
+        const dados = JSON.parse(salvos);
+        document.getElementById('numero').value = dados.numero || '1';
+        document.getElementById('data').value = dados.data || '';
+        document.getElementById('valor').value = dados.valor || '';
+        document.getElementById('recebidoDe').value = dados.recebidoDe || '';
+        document.getElementById('referente').value = dados.referente || '';
+        document.getElementById('nome').value = dados.nome || '';
+        document.getElementById('cpf').value = dados.cpf || '';
+    }
+    
+    if (!document.getElementById('data').value) {
+        const hoje = new Date();
+        const ano = hoje.getFullYear();
+        const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+        const dia = String(hoje.getDate()).padStart(2, '0');
+        document.getElementById('data').value = `${ano}-${mes}-${dia}`;
+    }
+    
+    montarRecibos();
+}
+
+// ==================== AUTO SALVAR ====================
+let timeoutSalvar;
+function autoSalvar() {
+    clearTimeout(timeoutSalvar);
+    timeoutSalvar = setTimeout(() => {
+        const dados = {
+            numero: document.getElementById('numero').value,
+            data: document.getElementById('data').value,
+            valor: document.getElementById('valor').value,
+            recebidoDe: document.getElementById('recebidoDe').value,
+            referente: document.getElementById('referente').value,
+            nome: document.getElementById('nome').value,
+            cpf: document.getElementById('cpf').value
+        };
+        localStorage.setItem('reciboDados', JSON.stringify(dados));
+        
+        // Salvar dados da empresa
+        localStorage.setItem('empresaNome', document.getElementById('empresaNome').value);
+        localStorage.setItem('empresaSlogan', document.getElementById('empresaSlogan').value);
+        
+        montarRecibos();
+    }, 300);
+}
+
+function configurarEventos() {
+    const cpfInput = document.getElementById('cpf');
+    cpfInput.addEventListener('input', function() {
+        this.value = aplicarMascaraCPF_CNPJ(this.value);
+        autoSalvar();
+    });
+    
+    const valorInput = document.getElementById('valor');
+    valorInput.addEventListener('input', function() {
+        let valor = this.value.replace(/\D/g, '');
+        if (valor.length > 10) valor = valor.slice(0, 10);
+        let num = parseInt(valor) / 100;
+        if (!isNaN(num)) {
+            this.value = num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        autoSalvar();
+    });
+    
+    const campos = ['numero', 'data', 'recebidoDe', 'referente', 'observacoes', 'nome', 'formaPagamento', 'empresaNome', 'empresaSlogan'];
+    campos.forEach(campoId => {
+        const campo = document.getElementById(campoId);
+        if (campo) campo.addEventListener('input', autoSalvar);
+    });
+}
+
+// ==================== INICIALIZAÇÃO ====================
+configurarEventos();
+carregarDados();
+</script>
+</body>
+</html>
